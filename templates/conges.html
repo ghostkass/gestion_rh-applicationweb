@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Congés - Gestion RH{% endblock %}
+{% block content %}
+<div class="page">
+    <h2 class="page-title">Congés</h2>
+    {# The add button is now part of the toolbar; remove standalone button #}
+    <!-- Toolbar for live search and filters -->
+    <div class="toolbar">
+    <div class="toolbar-left">
+        <button id="openAddConge" class="btn">Ajouter un congé</button>
+    </div>
+
+    <div class="toolbar-right">
+        <div class="search-wrap">
+        <button type="button" id="searchBtn" class="search-icon">🔎</button>
+        <input type="text" id="searchInput"
+                placeholder="Rechercher par agent (nom, prénom, matricule)"
+                value="{{ search_query }}">
+        </div>
+
+        <select id="typeFilter">
+        <option value="">-- Type de congé --</option>
+        {% for t in type_list %}
+        <option value="{{ t }}" {% if type_filter==t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+        </select>
+
+        <select id="etatFilter">
+        <option value="">-- État --</option>
+        <option value="En cours" {% if etat_filter=='En cours' %}selected{% endif %}>En cours</option>
+        <option value="Pris" {% if etat_filter=='Pris' %}selected{% endif %}>Pris</option>
+        <option value="Partiellement pris" {% if etat_filter=='Partiellement pris' %}selected{% endif %}>Partiellement pris</option>
+        </select>
+    </div>
+    </div>
+
+    <!-- Add Congé Modal -->
+    <div id="congeModal" class="modal">
+        <div class="modal-content">
+            <span id="closeCongeModal" class="close">&times;</span>
+            <h3>Nouveau congé</h3>
+            <form method="post">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Agent*</label>
+                        <select name="agent_id" required>
+                            <option value="">Choisir...</option>
+                            {% for agent in agents %}
+                            <option value="{{ agent.id }}">{{ agent.matricule }} - {{ agent.nom }} {{ agent.prenom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type de congé*</label>
+                        <select name="type_conge" required>
+                            <option value="Annuel">Annuel</option>
+                            <option value="Maladie">Maladie</option>
+                            <option value="Maternité/Paternité">Maternité/Paternité</option>
+                            <option value="Sans solde">Sans solde</option>
+                            <option value="Exceptionnel">Exceptionnel</option>
+                            <option value="Formation">Formation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>État</label>
+                        <select name="etat">
+                            <option value="En cours">En cours</option>
+                            <option value="Pris">Pris</option>
+                            <option value="Partiellement pris">Partiellement pris</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de début*</label>
+                        <input type="date" name="date_debut" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de fin*</label>
+                        <input type="date" name="date_fin" required>
+                    </div>
+                </div>
+                <button type="submit" style="margin: 10px;">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+    <!-- Leave table container; initial contents from partial include -->
+    <div id="conges-table-container">
+        {% include 'partials/conges_table.html' %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    // Modal logic for adding leave
+    const congeModal = document.getElementById('congeModal');
+    const openCongeBtn = document.getElementById('openAddConge');
+    const closeCongeBtn = document.getElementById('closeCongeModal');
+    openCongeBtn && openCongeBtn.addEventListener('click', () => {
+        congeModal.classList.add('open');
+    });
+    closeCongeBtn && closeCongeBtn.addEventListener('click', () => {
+        congeModal.classList.remove('open');
+    });
+    window.addEventListener('click', (e) => {
+        if (e.target === congeModal) {
+            congeModal.classList.remove('open');
+        }
+    });
+
+    // Live search and pagination for leave requests
+    (function() {
+        const endpoint = "{{ url_for('conges_partial') }}";
+        const container = document.getElementById('conges-table-container');
+        const searchInput = document.getElementById('congeSearchInput');
+        const searchBtn = document.getElementById('congeSearchBtn');
+        const typeSel = document.getElementById('typeFilter');
+        const etatSel = document.getElementById('etatFilter');
+
+        function debounce(fn, delay = 300) {
+            let t;
+            return (...args) => {
+                clearTimeout(t);
+                t = setTimeout(() => fn(...args), delay);
+            };
+        }
+        async function load(page = 1) {
+            const params = new URLSearchParams({
+                page: page,
+                search: searchInput.value.trim(),
+                type_filter: typeSel.value,
+                etat_filter: etatSel.value
+            });
+            const res = await fetch(`${endpoint}?${params.toString()}`, {
+                headers: { 'X-Requested-With': 'fetch' }
+            });
+            const html = await res.text();
+            container.innerHTML = html;
+        }
+        const debounced = debounce(() => load(1), 300);
+        searchInput && searchInput.addEventListener('keyup', debounced);
+        searchBtn && searchBtn.addEventListener('click', () => load(1));
+        typeSel && typeSel.addEventListener('change', () => load(1));
+        etatSel && etatSel.addEventListener('change', () => load(1));
+        searchInput && searchInput.addEventListener('input', () => {
+            if (!searchInput.value.trim()) {
+                load(1);
+            }
+        });
+        container && container.addEventListener('click', (e) => {
+            const a = e.target.closest('.page-link');
+            if (a) {
+                e.preventDefault();
+                const p = parseInt(a.dataset.page || '1', 10);
+                load(p);
+            }
+        });
+    })();
+</script>
+{% endblock %}

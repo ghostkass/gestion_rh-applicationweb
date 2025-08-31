@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord - Gestion RH{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="page-title">Tableau de bord</h2>
+    <div class="stats">
+        <div class="stat-card stat-total">
+            <div class="stat-title">Total Agents</div>
+            <div class="stat-value">{{ total_agents }}</div>
+        </div>
+        <div class="stat-card stat-age">
+            <div class="stat-title">Âge moyen</div>
+            <div class="stat-value">{{ age_moyen }}</div>
+        </div>
+        <div class="stat-card stat-anciennete">
+            <div class="stat-title">Ancienneté moyenne</div>
+            <div class="stat-value">{{ anciennete_moyenne }}</div>
+        </div>
+        <div class="stat-card stat-salaire">
+            <div class="stat-title">Salaire moyen (base)</div>
+            <div class="stat-value">{{ salaire_moyen }}</div>
+        </div>
+    </div>
+    <!-- Tables section -->
+    <div class="tables-grid">
+        <div class="table-section">
+            <h3>Service / Département</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Nombre d'agents</th>
+                        <th>Âge moyen</th>
+                        <th>Ancienneté moyenne</th>
+                        <th>Salaire moyen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in service_stats %}
+                    <tr>
+                        <td>{{ s.service }}</td>
+                        <td>{{ s.count }}</td>
+                        <td>{{ s.age_avg }}</td>
+                        <td>{{ s.ancien_avg }}</td>
+                        <td>{{ s.sal_avg }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-section">
+            <h3>Sexe</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sexe</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sexe, count in gender_stats %}
+                    <tr>
+                        <td>{{ sexe if sexe else 'Non spécifié' }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-section">
+            <h3>Type de contrat</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type de contrat</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for typec, count in contract_stats %}
+                    <tr>
+                        <td>{{ typec if typec else 'Non spécifié' }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-section">
+            <h3>Statut</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Statut</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat, count in status_stats %}
+                    <tr>
+                        <td>{{ stat if stat else 'Non spécifié' }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="table-section">
+            <h3>Type de congé</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type de congé</th>
+                        <th>Total jours pris</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ltype, total in leave_stats %}
+                    <tr>
+                        <td>{{ ltype }}</td>
+                        <td>{{ total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Charts section with four charts -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-title">Effectifs par service</div>
+            <img src="{{ url_for('static', filename='img/service_chart.png') }}?{{ timestamp }}" alt="Service chart" class="chart-img">
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Répartition par sexe</div>
+            <img src="{{ url_for('static', filename='img/gender_chart.png') }}?{{ timestamp }}" alt="Gender chart" class="chart-img">
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Consommation de congés par type</div>
+            <img src="{{ url_for('static', filename='img/leave_type_chart.png') }}?{{ timestamp }}" alt="Leave type chart" class="chart-img">
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Répartition par type de contrat</div>
+            <img src="{{ url_for('static', filename='img/contract_chart.png') }}?{{ timestamp }}" alt="Contract chart" class="chart-img">
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+{% endblock %}

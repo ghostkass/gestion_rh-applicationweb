@@ -1,0 +1,50 @@
+<div class="table-section">
+  <table>
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in events %}
+      <tr>
+        <td>{{ event.agent.matricule }} - {{ event.agent.nom }} {{ event.agent.prenom }}</td>
+        <td>{{ event.date_evenement }}</td>
+        <td>{{ event.type_evenement }}</td>
+        <td>{{ event.description or '-' }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('edit_event', event_id=event.id) }}" class="btn btn-small">Modifier</a>
+          <form action="{{ url_for('delete_event', event_id=event.id) }}" method="post" style="display:inline" onsubmit="return confirm('Supprimer cet événement ?');">
+            <button type="submit" class="delete-btn btn-small">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if total_pages > 1 %}
+  <div class="pagination">
+    {% if pagination.has_prev %}
+      <a href="#" class="page-link" data-page="{{ pagination.prev_num }}">&laquo;</a>
+    {% endif %}
+    {% if page_numbers[0] > 1 %}
+      <a href="#" class="page-link" data-page="1">1</a>
+      {% if page_numbers[0] > 2 %}<span class="ellipsis">…</span>{% endif %}
+    {% endif %}
+    {% for n in page_numbers %}
+      <a href="#" class="page-link {% if n == pagination.page %}active{% endif %}" data-page="{{ n }}">{{ n }}</a>
+    {% endfor %}
+    {% if page_numbers[-1] < total_pages %}
+      {% if page_numbers[-1] < total_pages - 1 %}<span class="ellipsis">…</span>{% endif %}
+      <a href="#" class="page-link" data-page="{{ total_pages }}">{{ total_pages }}</a>
+    {% endif %}
+    {% if pagination.has_next %}
+      <a href="#" class="page-link" data-page="{{ pagination.next_num }}">&raquo;</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>

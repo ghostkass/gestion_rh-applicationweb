@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Modifier Agent - Gestion RH{% endblock %}
+{% block content %}
+<div class="page">
+    <h2 class="page-title">Modifier l'agent</h2>
+    <div class="form-section">
+        <form method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Matricule*</label>
+                    <input type="text" name="matricule" value="{{ agent.matricule }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Nom*</label>
+                    <input type="text" name="nom" value="{{ agent.nom }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Prénom*</label>
+                    <input type="text" name="prenom" value="{{ agent.prenom }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Date de naissance*</label>
+                    <input type="date" name="date_naissance" value="{{ agent.date_naissance }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Sexe</label>
+                    <select name="sexe">
+                        <option value="">Choisir...</option>
+                        <option value="Homme" {% if agent.sexe == 'Homme' %}selected{% endif %}>Homme</option>
+                        <option value="Femme" {% if agent.sexe == 'Femme' %}selected{% endif %}>Femme</option>
+                        <option value="Autre" {% if agent.sexe == 'Autre' %}selected{% endif %}>Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Adresse</label>
+                    <input type="text" name="adresse" value="{{ agent.adresse }}">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="text" name="telephone" value="{{ agent.telephone }}">
+                </div>
+                <div class="form-group">
+                    <label>Email professionnel</label>
+                    <input type="email" name="email" value="{{ agent.email }}">
+                </div>
+                <div class="form-group">
+                    <label>Situation matrimoniale</label>
+                    <select name="situation_matrimoniale">
+                        <option value="">Choisir...</option>
+                        {% for s in situations %}
+                        <option value="{{ s }}" {% if agent.situation_matrimoniale == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nombre d'enfants</label>
+                    <input type="number" name="nombre_enfants" value="{{ agent.nombre_enfants }}" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Nationalité</label>
+                    <input type="text" name="nationalite" value="{{ agent.nationalite }}">
+                </div>
+                <div class="form-group">
+                    <label>Date d'embauche*</label>
+                    <input type="date" name="date_embauche" value="{{ agent.date_embauche }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Poste actuel</label>
+                    <input type="text" name="poste_actuel" value="{{ agent.poste_actuel }}">
+                </div>
+                <div class="form-group">
+                    <label>Service / Département</label>
+                    <select name="service">
+                        <option value="">Choisir...</option>
+                        {% for s in services %}
+                        <option value="{{ s }}" {% if agent.service == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fonction</label>
+                    <input type="text" name="fonction" value="{{ agent.fonction }}">
+                </div>
+                <div class="form-group">
+                    <label>Type de contrat</label>
+                    <select name="type_contrat">
+                        <option value="">Choisir...</option>
+                        <option value="CDI" {% if agent.type_contrat == 'CDI' %}selected{% endif %}>CDI</option>
+                        <option value="CDD" {% if agent.type_contrat == 'CDD' %}selected{% endif %}>CDD</option>
+                        <option value="Stage" {% if agent.type_contrat == 'Stage' %}selected{% endif %}>Stage</option>
+                        <option value="Intérim" {% if agent.type_contrat == 'Intérim' %}selected{% endif %}>Intérim</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Statut</label>
+                    <select name="statut">
+                        <option value="">Choisir...</option>
+                        <option value="Actif" {% if agent.statut == 'Actif' %}selected{% endif %}>Actif</option>
+                        <option value="Suspendu" {% if agent.statut == 'Suspendu' %}selected{% endif %}>Suspendu</option>
+                        <option value="Démissionné" {% if agent.statut == 'Démissionné' %}selected{% endif %}>Démissionné</option>
+                        <option value="Retraité" {% if agent.statut == 'Retraité' %}selected{% endif %}>Retraité</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Salaire de base</label>
+                    <input type="number" step="0.01" name="salaire_base" value="{{ agent.salaire_base }}">
+                </div>
+                <div class="form-group">
+                    <label>Primes</label>
+                    <input type="number" step="0.01" name="primes" value="{{ agent.primes }}">
+                </div>
+                <div class="form-group">
+                    <label>Indemnités</label>
+                    <input type="number" step="0.01" name="indemnites" value="{{ agent.indemnites }}">
+                </div>
+                <div class="form-group">
+                    <label>Date de fin de contrat</label>
+                    <input type="date" name="date_fin_contrat" value="{{ agent.date_fin_contrat }}">
+                </div>
+                <div class="form-group">
+                    <label>Solde annuel de congés</label>
+                    <input type="number" step="0.1" name="solde_conges" value="{{ agent.solde_conges }}">
+                </div>
+            </div>
+            <button type="submit" style="margin: 10px;">Enregistrer</button>
+            <a href="{{ url_for('agents_page') }}" class="btn" style="margin-left:10px;">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Modifier Congé - Gestion RH{% endblock %}
+{% block content %}
+<div class="page">
+    <h2 class="page-title">Modifier le congé</h2>
+    <div class="form-section">
+        <form method="post">
+            <div class="form-grid">
+                <div>
+                    <label>Agent*</label>
+                    <select name="agent_id" required>
+                        {% for agent in agents %}
+                        <option value="{{ agent.id }}" {% if conge.agent_id == agent.id %}selected{% endif %}>{{ agent.matricule }} - {{ agent.nom }} {{ agent.prenom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Type de congé*</label>
+                    <select name="type_conge" required>
+                        <option value="Annuel" {% if conge.type_conge == 'Annuel' %}selected{% endif %}>Annuel</option>
+                        <option value="Maladie" {% if conge.type_conge == 'Maladie' %}selected{% endif %}>Maladie</option>
+                        <option value="Maternité/Paternité" {% if conge.type_conge == 'Maternité/Paternité' %}selected{% endif %}>Maternité/Paternité</option>
+                        <option value="Sans solde" {% if conge.type_conge == 'Sans solde' %}selected{% endif %}>Sans solde</option>
+                        <option value="Exceptionnel" {% if conge.type_conge == 'Exceptionnel' %}selected{% endif %}>Exceptionnel</option>
+                        <option value="Formation" {% if conge.type_conge == 'Formation' %}selected{% endif %}>Formation</option>
+                    </select>
+                </div>
+                <div>
+                    <label>État</label>
+                    <select name="etat">
+                        <option value="En cours" {% if conge.etat == 'En cours' %}selected{% endif %}>En cours</option>
+                        <option value="Pris" {% if conge.etat == 'Pris' %}selected{% endif %}>Pris</option>
+                        <option value="Partiellement pris" {% if conge.etat == 'Partiellement pris' %}selected{% endif %}>Partiellement pris</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Date de début*</label>
+                    <input type="date" name="date_debut" value="{{ conge.date_debut }}" required>
+                </div>
+                <div>
+                    <label>Date de fin*</label>
+                    <input type="date" name="date_fin" value="{{ conge.date_fin }}" required>
+                </div>
+            </div>
+            <button type="submit">Enregistrer</button>
+            <a href="{{ url_for('conges_page') }}" class="btn" style="margin-left:10px;">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Modifier Événement RH - Gestion RH{% endblock %}
+{% block content %}
+<div class="page">
+    <h2 class="page-title">Modifier l'événement RH</h2>
+    <div class="form-section">
+        <form method="post">
+            <div class="form-grid">
+                <div>
+                    <label>Agent*</label>
+                    <select name="agent_id" required>
+                        {% for agent in agents %}
+                        <option value="{{ agent.id }}" {% if event.agent_id == agent.id %}selected{% endif %}>{{ agent.matricule }} - {{ agent.nom }} {{ agent.prenom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Date de l'événement*</label>
+                    <input type="date" name="date_evenement" value="{{ event.date_evenement }}" required>
+                </div>
+                <div>
+                    <label>Type d'événement*</label>
+                    <select name="type_evenement" required>
+                        <option value="Formation" {% if event.type_evenement == 'Formation' %}selected{% endif %}>Formation</option>
+                        <option value="Promotion" {% if event.type_evenement == 'Promotion' %}selected{% endif %}>Promotion</option>
+                        <option value="Augmentation" {% if event.type_evenement == 'Augmentation' %}selected{% endif %}>Augmentation</option>
+                        <option value="Sanction" {% if event.type_evenement == 'Sanction' %}selected{% endif %}>Sanction</option>
+                        <option value="Évaluation" {% if event.type_evenement == 'Évaluation' %}selected{% endif %}>Évaluation</option>
+                    </select>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label>Description</label>
+                    <textarea name="description" rows="3">{{ event.description }}</textarea>
+                </div>
+            </div>
+            <button type="submit">Enregistrer</button>
+            <a href="{{ url_for('evolution_page') }}" class="btn" style="margin-left:10px;">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

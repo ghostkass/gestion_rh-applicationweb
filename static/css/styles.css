@@ -1,0 +1,742 @@
+/* Theme variables */
+:root {
+    --bg-color: #121b27;
+    --sidebar-bg: #1e2a38;
+    --content-bg: #121b27;
+    --text-color: #f5f5f5;
+    --card-bg: #2c3e50;
+    --accent-color: #1abc9c;
+    --stat-total-bg: #2980b9;
+    --stat-age-bg: #27ae60;
+    --stat-anciennete-bg: #f39c12;
+    --link-hover-bg: #34495e;
+    --link-hover-color: #ecf0f1;
+    --nav-link-color: #b8c7ce;
+}
+
+.light-mode {
+    --bg-color: #f7f7f7;
+    --sidebar-bg: #ffffff;
+    --content-bg: #f7f7f7;
+    --text-color: #1a1a1a;
+    --card-bg: #e2e6ea;
+    /* Keep accent colors the same */
+    --link-hover-bg: #dcdcdc;
+    --link-hover-color: #1a1a1a;
+    --nav-link-color: #6c6c6c;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Layout wrapper: sidebar + content */
+#wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.content {
+    flex-grow: 1;
+    padding: 20px;
+    background-color: #121b27;
+}
+
+/* Sidebar styling */
+/* Sidebar styling */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    min-height: 100vh;
+    width: 240px;
+    padding: 20px;
+    box-sizing: border-box;
+    color: var(--text-color);
+    /* Layout children in a column to push param card to bottom */
+    display: flex;
+    flex-direction: column;
+    /* Sidebar is normally positioned relative; can become fixed via JS by toggling a class */
+    position: relative;
+}
+
+/* When sidebar is fixed (user setting) */
+.fixed-sidebar .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+}
+.fixed-sidebar .content {
+    margin-left: 240px;
+}
+
+/* Logo section */
+.logo-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+.logo-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--accent-color);
+    margin-right: 10px;
+}
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Menu list */
+.nav {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+.menu-item {
+    width: 100%;
+}
+.menu-item .nav-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--nav-link-color);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+.menu-item .nav-link .icon svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    fill: currentColor;
+}
+.menu-item .nav-link .label {
+    flex: 1;
+}
+.menu-item .nav-link:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-color);
+}
+.menu-item .nav-link.active {
+    background-color: #6c5ce7; /* light violet for active state */
+    color: #ffffff;
+}
+
+/* Divider lines between menu items */
+.nav hr {
+    border: none;
+    border-top: 1px solid #2f3d54;
+    margin: 4px 0;
+}
+
+/* Parameter card */
+.param-card {
+    position: relative;
+    background-color: #1e2a38;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: auto;
+    color: var(--text-color);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.param-card .param-gear svg {
+    opacity: 0.15;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    display: block;
+    fill: var(--accent-color);
+}
+
+.param-card .param-gear {
+    cursor: pointer;
+}
+
+/* Settings icon and panel inside param card */
+.param-card .settings-panel {
+    display: none;
+    position: absolute;
+    /* Position the settings panel to the right of the param card */
+    left: 110%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--link-hover-bg);
+    padding: 12px;
+    border-radius: 4px;
+    width: 220px;
+    color: var(--text-color);
+    z-index: 1100;
+}
+.param-card .settings-panel.open {
+    display: block;
+    top: -9px;
+    width: 300px;
+}
+
+/* Remove default list styling in sidebar */
+.sidebar ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Navigation links */
+/* Navigation links */
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: var(--nav-link-color);
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: var(--link-hover-bg);
+    color: var(--link-hover-color);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+/* Icon within navigation */
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.nav-text {
+    flex: 1;
+}
+
+/* Cards */
+.card {
+    background-color: #2c3e50;
+    border: none;
+}
+
+.card .card-title {
+    font-size: 1.1rem;
+}
+
+.table-dark {
+    background-color: #1e2a38;
+}
+
+.table-dark th {
+    color: #ecf0f1;
+}
+
+.table-dark td {
+    color: #bdc3c7;
+}
+
+.alert {
+    margin-bottom: 1rem;
+}
+
+/* Simple form styling */
+form label {
+    display: block;
+    margin-bottom: 4px;
+    color: #ecf0f1;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+}
+
+form button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #1abc9c;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+form button:hover {
+    background-color: #16a085;
+}
+
+.form-group{
+    margin: 10px;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    /* Use separate border collapse so rows have a bit of vertical breathing room */
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    margin-bottom: 1rem;
+}
+
+th,
+td {
+    /* Increase padding for better spacing between columns */
+    padding: 10px 15px;
+    text-align: left;
+}
+
+thead th {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border-bottom: 2px solid #34495e;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #1a2536;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #1e2a38;
+}
+
+tbody tr:hover {
+    background-color: #34495e;
+}
+
+/* Alerts styling */
+.alert-success {
+    background-color: #16a085;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* Search and filter form styling */
+.search-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 15px;
+    align-items: flex-end;
+}
+.search-filter-form input,
+.search-filter-form select {
+    padding: 8px 10px;
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    min-width: 180px;
+}
+.search-filter-form button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--accent-color);
+    color: #fff;
+    transition: background-color 0.2s;
+}
+.search-filter-form button:hover {
+    background-color: #16a085;
+}
+
+.alert-danger {
+    background-color: #c0392b;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* Brand title in sidebar */
+.brand-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+    text-decoration: none;
+    display: block;
+}
+
+/* Settings toggle and panel */
+/* Settings section positioned at the bottom of the sidebar (top-level only) */
+.sidebar > .settings-section {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.settings-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: inline-block;
+}
+
+.settings-panel {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    transform: translateX(-50%) translateY(-100%);
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--link-hover-bg);
+    padding: 10px;
+    border-radius: 4px;
+    width: 220px;
+    color: var(--text-color);
+    z-index: 1100;
+}
+
+.settings-panel.open {
+    display: block;
+}
+
+/* Settings panel items */
+.setting-item {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-color);
+}
+.setting-item label {
+    margin-right: 8px;
+}
+
+/* Modal styling */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--sidebar-bg);
+    padding: 20px;
+    border-radius: 6px;
+    /* Increase width and max-width to allow multi-column forms */
+    width: 90%;
+    max-width: 900px;
+    /* Limit height to viewport and enable scrolling inside the modal */
+    max-height: 90vh;
+    overflow-y: auto;
+    color: var(--text-color);
+    position: relative;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+/* Page layout */
+.page {
+    padding: 20px;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Form section */
+.form-section {
+    background-color: #1e2a38;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.form-section h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.form-grid {
+    display: grid;
+    /* Use larger column min width and increased spacing for clearer layouts */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px 24px;
+    gap: 12px;
+}
+
+/* Table section */
+.table-section {
+    background-color: #1e2a38;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Generic button */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #16a085;
+}
+
+/* Dashboard styles */
+.dashboard-container {
+    padding: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    padding: 20px;
+    color: var(--text-color);
+}
+
+/* Specific colors for stat cards */
+/* Specific backgrounds for stat cards */
+.stat-total {
+    background-color: var(--stat-total-bg);
+}
+.stat-age {
+    background-color: var(--stat-age-bg);
+}
+.stat-anciennete {
+    background-color: var(--stat-anciennete-bg);
+    color: #2c3e50;
+}
+
+/* Additional stat card for salary */
+.stat-salaire {
+    background-color: #9b59b6;
+}
+
+.stat-card .stat-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.chart-card {
+    flex: 1;
+    min-width: 300px;
+    background-color: #2c3e50;
+    border-radius: 4px;
+    padding: 20px;
+    color: #ecf0f1;
+}
+
+.chart-card .chart-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* Toolbar styling for search and filter controls */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+/* Search input with embedded icon */
+.search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.search-wrap .search-icon {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.8;
+    color: var(--text-color);
+}
+.search-wrap input {
+    padding: 8px 10px 8px 32px; /* space for icon */
+    border: 1px solid #34495e;
+    border-radius: 4px;
+    background-color: #2c3e50;
+    color: var(--text-color);
+    min-width: 220px;
+}
+.search-wrap input::placeholder {
+    color: #8aa0b2;
+}
+
+/* Small button variant used in table actions */
+.btn-small {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+.table-actions .btn-small {
+    margin-right: 6px;
+}
+
+/* New grids for dashboard */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.tables-grid .table-section h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.chart-card .chart-img {
+    width: 100%;
+    height: auto;
+}
+
+/* ==== Toolbar : layout gauche/droite ==== */
+.toolbar{
+  display:flex;
+  justify-content:space-between;   /* left vs right */
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.toolbar-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-left:auto;                /* pousse à droite */
+}
+
+/* ==== Champs de la toolbar (dark, harmonisés) ==== */
+.toolbar-right input[type="text"],
+.toolbar-right select{
+  height:36px;
+  padding:8px 10px;
+  border:1px solid #34495e;
+  border-radius:6px;
+  background-color:#1e2a38;
+  color:var(--text-color);
+}
+.toolbar-right .search-wrap input{
+  padding:0px 10px 0px 10px;
+}
+.toolbar-right input::placeholder{ color:#8aa0b2; }
+.toolbar-right input[type="text"]:focus,
+.toolbar-right select:focus{
+  outline:none;
+  border-color:var(--accent-color);
+  box-shadow:0 0 0 2px var(--accent-color) inset;
+}
+
+/* Select unifié (optionnel) */
+.toolbar-right select{
+  appearance:none; /* garde l’esthétique */
+  padding-right:30px;
+}
+
+/* ==== Icône 🔎 à l’intérieur du champ ==== */
+.search-wrap{ position:relative; }
+.search-wrap .search-icon{
+  position:absolute;
+  right: 10px;
+  left:auto; top:50%; transform:translateY(-50%);
+  background:transparent; border:0; cursor:pointer;
+  font-size:1rem; opacity:.8; line-height:1;
+}
+
+.search-wrap input{
+    min-width:400px;
+
+}

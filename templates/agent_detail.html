@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Détails Agent - Gestion RH{% endblock %}
+{% block content %}
+<div class="page">
+    <h2 class="page-title">Détails de l'agent</h2>
+    <div class="table-section">
+        <table>
+            <tbody>
+                <tr><th>Matricule</th><td>{{ agent.matricule }}</td></tr>
+                <tr><th>Nom</th><td>{{ agent.nom }}</td></tr>
+                <tr><th>Prénom</th><td>{{ agent.prenom }}</td></tr>
+                <tr><th>Date de naissance</th><td>{{ agent.date_naissance }}</td></tr>
+                <tr><th>Sexe</th><td>{{ agent.sexe }}</td></tr>
+                <tr><th>Adresse</th><td>{{ agent.adresse }}</td></tr>
+                <tr><th>Téléphone</th><td>{{ agent.telephone }}</td></tr>
+                <tr><th>Email</th><td>{{ agent.email }}</td></tr>
+                <tr><th>Situation matrimoniale</th><td>{{ agent.situation_matrimoniale }}</td></tr>
+                <tr><th>Nombre d'enfants</th><td>{{ agent.nombre_enfants }}</td></tr>
+                <tr><th>Nationalité</th><td>{{ agent.nationalite }}</td></tr>
+                <tr><th>Date d'embauche</th><td>{{ agent.date_embauche }}</td></tr>
+                <tr><th>Poste actuel</th><td>{{ agent.poste_actuel }}</td></tr>
+                <tr><th>Service / Département</th><td>{{ agent.service }}</td></tr>
+                <tr><th>Fonction</th><td>{{ agent.fonction }}</td></tr>
+                <tr><th>Type de contrat</th><td>{{ agent.type_contrat }}</td></tr>
+                <tr><th>Statut</th><td>{{ agent.statut }}</td></tr>
+                <tr><th>Salaire de base</th><td>{{ agent.salaire_base }}</td></tr>
+                <tr><th>Primes</th><td>{{ agent.primes }}</td></tr>
+                <tr><th>Indemnités</th><td>{{ agent.indemnites }}</td></tr>
+                <tr><th>Date de fin de contrat</th><td>{{ agent.date_fin_contrat }}</td></tr>
+                <tr><th>Solde annuel de congés</th><td>{{ agent.solde_conges }}</td></tr>
+            </tbody>
+        </table>
+        <a href="{{ url_for('agents_page') }}" class="btn">Retour</a>
+    </div>
+</div>
+{% endblock %}

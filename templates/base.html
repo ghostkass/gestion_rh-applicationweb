@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion RH{% endblock %}</title>
+    <!-- Stylesheet for the application -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <!-- Logo section -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <!-- Simple logo icon as a square with rounded corners -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Gestion RH</div>
+            </div>
+            <!-- Menu items -->
+            <ul class="nav">
+                <!-- Dashboard -->
+                <li class="menu-item">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8v-10h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="label">TABLEAU DE BORD</span>
+                    </a>
+                </li>
+                <hr>
+                <!-- Agents -->
+                <li class="menu-item">
+                    <a href="{{ url_for('agents_page') }}" class="nav-link {% if request.endpoint == 'agents_page' %}active{% endif %}">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 2.06 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="label">AGENTS</span>
+                    </a>
+                </li>
+                <hr>
+                <!-- Congés -->
+                <li class="menu-item">
+                    <a href="{{ url_for('conges_page') }}" class="nav-link {% if request.endpoint == 'conges_page' %}active{% endif %}">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zM5 20V9h14v11H5z" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="label">CONGÉS</span>
+                    </a>
+                </li>
+                <hr>
+                <!-- Evolution RH -->
+                <li class="menu-item">
+                    <a href="{{ url_for('evolution_page') }}" class="nav-link {% if request.endpoint == 'evolution_page' %}active{% endif %}">
+                        <span class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 7.77L18.39 18H5.61L12 7.77M12 3L2 20h20L12 3z" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="label">ÉVOLUTION RH</span>
+                    </a>
+                </li>
+            </ul>
+            <!-- Parameter card placed at the bottom -->
+            <div class="param-card">
+                <!-- Big gear acts as toggle for settings -->
+                <div id="settingsToggle" class="param-gear">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.91-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.007 7.007 0 0 0-1.62-.94l-.36-2.54A.5.5 0 0 0 14.25 2h-3.5a.5.5 0 0 0-.5.42l-.36 2.54c-.59.22-1.13.52-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22l-1.91 3.32a.5.5 0 0 0 .12.63l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.63l1.91 3.32c.14.23.44.32.7.22l2.39-.96c.49.42 1.03.77 1.62.99l.36 2.54c.05.25.26.42.5.42h3.5c.24 0 .45-.17.5-.42l.36-2.54c.59-.22 1.13-.57 1.62-.99l2.39.96c.26.1.56.01.7-.22l1.91-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div id="settingsPanel" class="settings-panel">
+                    <h4>Paramètres</h4>
+                    <div class="setting-item">
+                        <label for="themeToggle">Mode clair</label>
+                        <input type="checkbox" id="themeToggle">
+                    </div>
+                    <div class="setting-item">
+                        <label for="fontSizeRange">Taille du texte</label>
+                        <input type="range" id="fontSizeRange" min="14" max="22" value="16">
+                    </div>
+                    <div class="setting-item">
+                        <label for="accentColor">Couleur principale</label>
+                        <input type="color" id="accentColor" value="#1abc9c">
+                    </div>
+                    <div class="setting-item">
+                        <label for="fixSidebar">Fixer la barre latérale</label>
+                        <input type="checkbox" id="fixSidebar">
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- /#sidebar -->
+        <!-- Page Content -->
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+            {% block scripts %}{% endblock %}
+    <script>
+        // Settings panel toggle
+        const settingsToggle = document.getElementById('settingsToggle');
+        const settingsPanel = document.getElementById('settingsPanel');
+        settingsToggle.addEventListener('click', () => {
+            settingsPanel.classList.toggle('open');
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Font size slider
+        const fontSizeRange = document.getElementById('fontSizeRange');
+        fontSizeRange.addEventListener('input', () => {
+            const size = fontSizeRange.value + 'px';
+            document.documentElement.style.fontSize = size;
+            localStorage.setItem('fontSize', size);
+        });
+
+        // Accent color picker
+        const accentColorInput = document.getElementById('accentColor');
+        accentColorInput.addEventListener('input', () => {
+            const color = accentColorInput.value;
+            document.documentElement.style.setProperty('--accent-color', color);
+            localStorage.setItem('accentColor', color);
+        });
+
+        // Sidebar fixation toggle
+        const fixSidebarToggle = document.getElementById('fixSidebar');
+        fixSidebarToggle.addEventListener('change', () => {
+            const wrapper = document.getElementById('wrapper');
+            if (fixSidebarToggle.checked) {
+                wrapper.classList.add('fixed-sidebar');
+                localStorage.setItem('fixSidebar', 'true');
+            } else {
+                wrapper.classList.remove('fixed-sidebar');
+                localStorage.setItem('fixSidebar', 'false');
+            }
+        });
+
+        // Load preferences
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeToggle.checked = true;
+            }
+            const savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                document.documentElement.style.fontSize = savedFontSize;
+                fontSizeRange.value = parseInt(savedFontSize);
+            }
+
+            // Load saved accent color
+            const savedAccent = localStorage.getItem('accentColor');
+            if (savedAccent) {
+                document.documentElement.style.setProperty('--accent-color', savedAccent);
+                accentColorInput.value = savedAccent;
+            }
+            // Load sidebar fixation
+            const savedFix = localStorage.getItem('fixSidebar');
+            if (savedFix === 'true') {
+                document.getElementById('wrapper').classList.add('fixed-sidebar');
+                fixSidebarToggle.checked = true;
+            }
+        });
+    </script>
+</body>
+</html>

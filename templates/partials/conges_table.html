@@ -1,0 +1,52 @@
+<div class="table-section">
+  <table>
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Type</th>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>État</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for conge in conges %}
+      <tr>
+        <td>{{ conge.agent.matricule }} - {{ conge.agent.nom }} {{ conge.agent.prenom }}</td>
+        <td>{{ conge.type_conge }}</td>
+        <td>{{ conge.date_debut }}</td>
+        <td>{{ conge.date_fin }}</td>
+        <td>{{ conge.etat }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('edit_conge', conge_id=conge.id) }}" class="btn btn-small">Modifier</a>
+          <form action="{{ url_for('delete_conge', conge_id=conge.id) }}" method="post" style="display:inline" onsubmit="return confirm('Supprimer ce congé ?');">
+            <button type="submit" class="delete-btn btn-small">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if total_pages > 1 %}
+  <div class="pagination">
+    {% if pagination.has_prev %}
+      <a href="#" class="page-link" data-page="{{ pagination.prev_num }}">&laquo;</a>
+    {% endif %}
+    {% if page_numbers[0] > 1 %}
+      <a href="#" class="page-link" data-page="1">1</a>
+      {% if page_numbers[0] > 2 %}<span class="ellipsis">…</span>{% endif %}
+    {% endif %}
+    {% for n in page_numbers %}
+      <a href="#" class="page-link {% if n == pagination.page %}active{% endif %}" data-page="{{ n }}">{{ n }}</a>
+    {% endfor %}
+    {% if page_numbers[-1] < total_pages %}
+      {% if page_numbers[-1] < total_pages - 1 %}<span class="ellipsis">…</span>{% endif %}
+      <a href="#" class="page-link" data-page="{{ total_pages }}">{{ total_pages }}</a>
+    {% endif %}
+    {% if pagination.has_next %}
+      <a href="#" class="page-link" data-page="{{ pagination.next_num }}">&raquo;</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
